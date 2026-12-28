@@ -6,366 +6,103 @@
 <title>Alternativa Comunicação Visual | Orçamento de Fachada em Aracaju</title>
 <meta name="description" content="Veja sua fachada nova em 3D antes de pagar. Fachadas em ACM, Letras Caixa 3D e Luminosos em Aracaju e região. Peça seu orçamento rápido no WhatsApp.">
 <meta name="theme-color" content="#0b0b0c">
+<link rel="icon" type="image/webp" href="LOGOALTERNATIVACV.webp">
+<link rel="apple-touch-icon" href="LOGOALTERNATIVACV.webp">
 <style>
-  :root {
-    --bg: #0b0b0c;
-    --card: #151518;
-    --card-border: #26262b;
-    --laranja: #f26a1b;
-    --laranja-hover: #ff7e33;
-    --verde: #00b840;
-    --verde-hover: #00d14a;
-    --texto: #f4f4f5;
-    --texto-sec: #a1a1aa;
-    --branco: #ffffff;
-  }
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    background: var(--bg);
-    color: var(--texto);
-    line-height: 1.5;
-    -webkit-font-smoothing: antialiased;
-  }
-  a { text-decoration: none; color: inherit; }
-  img { max-width: 100%; display: block; }
-  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 18px; }
-
-  /* Topbar de Urgência */
-  .topbar {
-    background: var(--laranja);
-    color: #fff;
-    text-align: center;
-    padding: 8px 12px;
-    font-size: 13px;
-    font-weight: 700;
-    letter-spacing: 0.2px;
-  }
-
-  /* Header enxuto (sem menu para não distrair o clique) */
-  header {
-    border-bottom: 1px solid var(--card-border);
-    padding: 12px 0;
-    background: rgba(11,11,12,0.92);
-    position: sticky;
-    top: 0;
-    z-index: 50;
-    backdrop-filter: blur(8px);
-  }
-  .topo {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-  }
-  .brand { display: flex; align-items: center; gap: 10px; }
-  .brand img { height: 42px; width: auto; border-radius: 8px; background: #fff; }
-  .brand b { font-size: 15px; line-height: 1.1; display: block; }
-  .brand span { font-size: 11px; color: var(--laranja); font-weight: 700; letter-spacing: 0.5px; }
-  .btn-mini {
-    background: var(--verde);
-    color: #fff;
-    font-weight: 800;
-    font-size: 13px;
-    padding: 9px 14px;
-    border-radius: 999px;
-    white-space: nowrap;
-  }
-
-  /* HERO DE ALTA CONVERSÃO */
-  .hero { padding: 36px 0 48px; }
-  .hero-grid {
-    display: grid;
-    grid-template-columns: 1.1fr 0.9fr;
-    gap: 32px;
-    align-items: center;
-  }
-  .badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    background: rgba(242,106,27,0.14);
-    border: 1px solid rgba(242,106,27,0.4);
-    color: #ff9c61;
-    font-size: 12px;
-    font-weight: 800;
-    padding: 6px 12px;
-    border-radius: 999px;
-    margin-bottom: 14px;
-  }
-  h1 {
-    font-size: 40px;
-    line-height: 1.12;
-    font-weight: 900;
-    margin-bottom: 14px;
-    letter-spacing: -0.5px;
-  }
-  h1 .destaque { color: var(--laranja); }
-  .sub {
-    font-size: 18px;
-    color: #d4d4d8;
-    margin-bottom: 18px;
-  }
-  .bullets { list-style: none; margin-bottom: 24px; }
-  .bullets li {
-    display: flex;
-    align-items: flex-start;
-    gap: 10px;
-    margin-bottom: 10px;
-    font-size: 15px;
-    color: #e4e4e7;
-  }
-  .bullets li span.ok {
-    color: var(--verde);
-    font-weight: 900;
-    font-size: 17px;
-    line-height: 1.2;
-  }
-  .cta-box {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    max-width: 440px;
-  }
-  .btn-cta {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    width: 100%;
-    background: var(--verde);
-    color: #fff;
-    font-weight: 900;
-    font-size: 17px;
-    padding: 16px 22px;
-    border-radius: 12px;
-    border: none;
-    cursor: pointer;
-    box-shadow: 0 10px 26px rgba(0,184,64,0.32);
-    transition: transform .15s ease, background .15s ease;
-  }
-  .btn-cta:hover { background: var(--verde-hover); transform: translateY(-1px); }
-  .btn-cta.laranja { background: var(--laranja); box-shadow: 0 10px 26px rgba(242,106,27,0.32); }
-  .btn-cta.laranja:hover { background: var(--laranja-hover); }
-  .micro-trust {
-    font-size: 12.5px;
-    color: var(--texto-sec);
-    text-align: center;
-  }
-
-  /* Formulário Rápido no Hero (Qualificador de Lead) */
-  .hero-card {
-    background: var(--card);
-    border: 1px solid var(--card-border);
-    border-top: 4px solid var(--laranja);
-    border-radius: 18px;
-    padding: 24px;
-    box-shadow: 0 20px 40px rgba(0,0,0,0.45);
-  }
-  .hero-card h2 {
-    font-size: 20px;
-    margin-bottom: 4px;
-    color: var(--branco);
-  }
-  .hero-card p.desc {
-    font-size: 13.5px;
-    color: var(--texto-sec);
-    margin-bottom: 16px;
-  }
-  .field { margin-bottom: 12px; }
-  .field label {
-    display: block;
-    font-size: 13px;
-    font-weight: 700;
-    margin-bottom: 5px;
-    color: #e4e4e7;
-  }
-  .field input, .field select {
-    width: 100%;
-    padding: 12px 13px;
-    border-radius: 10px;
-    border: 1px solid #32323a;
-    background: #0e0e11;
-    color: #fff;
-    font-size: 15px;
-    font-family: inherit;
-  }
-  .field input:focus, .field select:focus {
-    outline: none;
-    border-color: var(--laranja);
-  }
-
-  /* Faixa de Credibilidade */
-  .stats {
-    border-top: 1px solid var(--card-border);
-    border-bottom: 1px solid var(--card-border);
-    background: #111114;
-    padding: 22px 0;
-  }
-  .stats-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 14px;
-    text-align: center;
-  }
-  .stat b { display: block; font-size: 22px; color: var(--laranja); }
-  .stat span { font-size: 13px; color: #d4d4d8; }
-
-  /* Seções */
-  section { padding: 54px 0; }
-  .sec-alt { background: #101013; border-top: 1px solid var(--card-border); border-bottom: 1px solid var(--card-border); }
-  .sec-title {
-    text-align: center;
-    font-size: 30px;
-    font-weight: 900;
-    margin-bottom: 10px;
-    line-height: 1.2;
-  }
-  .sec-title span { color: var(--laranja); }
-  .sec-lead {
-    text-align: center;
-    color: var(--texto-sec);
-    max-width: 680px;
-    margin: 0 auto 32px;
-    font-size: 16px;
-  }
-
-  /* Comparativo: Invisível vs Destaque */
-  .compare-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 18px;
-  }
-  .comp-card {
-    border-radius: 16px;
-    padding: 24px;
-    border: 1px solid var(--card-border);
-  }
-  .comp-bad { background: rgba(217,38,38,0.06); border-color: rgba(217,38,38,0.3); }
-  .comp-good { background: rgba(0,184,64,0.07); border-color: rgba(0,184,64,0.38); }
-  .comp-card h3 { font-size: 19px; margin-bottom: 14px; }
-  .comp-card ul { list-style: none; }
-  .comp-card li { margin-bottom: 10px; font-size: 15px; display: flex; gap: 8px; }
-
-  /* Galeria Compacta de Projetos */
-  .gallery {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 16px;
-  }
-  .proj {
-    background: var(--card);
-    border: 1px solid var(--card-border);
-    border-radius: 14px;
-    overflow: hidden;
-  }
-  .proj img {
-    width: 100%;
-    aspect-ratio: 4/3;
-    object-fit: cover;
-    background: #1f1f24;
-  }
-  .proj-body { padding: 14px; }
-  .proj-body h3 { font-size: 16px; margin-bottom: 4px; }
-  .proj-body p { font-size: 13px; color: var(--texto-sec); margin-bottom: 10px; }
-  .proj-link {
-    font-size: 13px;
-    font-weight: 800;
-    color: var(--laranja);
-  }
-
-  /* Passos */
-  .steps {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 18px;
-  }
-  .step {
-    background: var(--card);
-    border: 1px solid var(--card-border);
-    border-radius: 14px;
-    padding: 22px;
-  }
-  .step .n {
-    width: 34px;
-    height: 34px;
-    border-radius: 8px;
-    background: var(--laranja);
-    color: #fff;
-    font-weight: 900;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-bottom: 12px;
-  }
-  .step h3 { font-size: 17px; margin-bottom: 6px; }
-  .step p { font-size: 14px; color: var(--texto-sec); }
-
-  /* FAQ */
-  .faq-list { max-width: 760px; margin: 0 auto; }
-  details {
-    background: var(--card);
-    border: 1px solid var(--card-border);
-    border-radius: 12px;
-    padding: 16px 18px;
-    margin-bottom: 10px;
-  }
-  summary { font-weight: 700; cursor: pointer; font-size: 15.5px; }
-  details p { margin-top: 8px; font-size: 14px; color: var(--texto-sec); }
-
-  /* CTA Final */
-  .cta-final {
-    text-align: center;
-    background: linear-gradient(180deg, #151518 0%, #0b0b0c 100%);
-    border-top: 2px solid var(--laranja);
-  }
-  .cta-final h2 { font-size: 30px; margin-bottom: 10px; }
-  .cta-final p { color: var(--texto-sec); margin-bottom: 22px; max-width: 600px; margin-left: auto; margin-right: auto; }
-  .cta-final .btn-cta { max-width: 420px; margin: 0 auto; }
-
-  footer {
-    text-align: center;
-    padding: 26px 0 92px;
-    font-size: 13px;
-    color: var(--texto-sec);
-    border-top: 1px solid var(--card-border);
-  }
-
-  /* Barra fixa Mobile */
-  .sticky-mobile {
-    position: fixed;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: rgba(11,11,12,0.96);
-    border-top: 1px solid var(--card-border);
-    padding: 10px 14px;
-    z-index: 60;
-    display: none;
-  }
-  .sticky-mobile .btn-cta { padding: 13px 16px; font-size: 15.5px; }
-
-  @media (max-width: 860px) {
-    .hero-grid, .compare-grid, .gallery, .steps { grid-template-columns: 1fr; }
-    .stats-grid { grid-template-columns: repeat(2, 1fr); }
-    h1 { font-size: 30px; }
-    .sec-title { font-size: 25px; }
-    .sticky-mobile { display: block; }
+  :root{--bg:#0b0b0c;--card:#151518;--card-border:#26262b;--laranja:#f26a1b;--laranja-hover:#ff7e33;--verde:#00b840;--verde-hover:#00d14a;--texto:#f4f4f5;--texto-sec:#a1a1aa;--branco:#ffffff}
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--texto);line-height:1.5;-webkit-font-smoothing:antialiased}
+  a{text-decoration:none;color:inherit}
+  img{max-width:100%;display:block}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+  .topbar{background:var(--laranja);color:#fff;text-align:center;padding:8px 12px;font-size:13px;font-weight:700;letter-spacing:.2px}
+  header{border-bottom:1px solid var(--card-border);padding:12px 0;background:rgba(11,11,12,.92);position:sticky;top:0;z-index:50;backdrop-filter:blur(8px)}
+  .topo{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .brand{display:flex;align-items:center;gap:10px;min-width:0}
+  .brand img{height:46px;width:46px;object-fit:cover;border-radius:10px;flex-shrink:0}
+  .brand b{font-size:15px;line-height:1.1;display:block}
+  .brand span{font-size:11px;color:var(--laranja);font-weight:700;letter-spacing:.5px}
+  .btn-mini{background:var(--verde);color:#fff;font-weight:800;font-size:13px;padding:9px 14px;border-radius:999px;white-space:nowrap}
+  .hero{padding:36px 0 48px}
+  .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:32px;align-items:center}
+  .badge{display:inline-flex;align-items:center;gap:6px;background:rgba(242,106,27,.14);border:1px solid rgba(242,106,27,.4);color:#ff9c61;font-size:12px;font-weight:800;padding:6px 12px;border-radius:999px;margin-bottom:14px}
+  h1{font-size:40px;line-height:1.12;font-weight:900;margin-bottom:14px;letter-spacing:-.5px}
+  h1 .destaque{color:var(--laranja)}
+  .sub{font-size:18px;color:#d4d4d8;margin-bottom:18px}
+  .bullets{list-style:none;margin-bottom:24px}
+  .bullets li{display:flex;align-items:flex-start;gap:10px;margin-bottom:10px;font-size:15px;color:#e4e4e7}
+  .bullets li span.ok{color:var(--verde);font-weight:900;font-size:17px;line-height:1.2}
+  .cta-box{display:flex;flex-direction:column;gap:10px;max-width:440px}
+  .btn-cta{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;background:var(--verde);color:#fff;font-weight:900;font-size:17px;padding:16px 22px;border-radius:12px;border:none;cursor:pointer;box-shadow:0 10px 26px rgba(0,184,64,.32);transition:transform .15s ease,background .15s ease}
+  .btn-cta:hover{background:var(--verde-hover);transform:translateY(-1px)}
+  .btn-cta.laranja{background:var(--laranja);box-shadow:0 10px 26px rgba(242,106,27,.32)}
+  .btn-cta.laranja:hover{background:var(--laranja-hover)}
+  .micro-trust{font-size:12.5px;color:var(--texto-sec);text-align:center}
+  .hero-card{background:var(--card);border:1px solid var(--card-border);border-top:4px solid var(--laranja);border-radius:18px;padding:24px;box-shadow:0 20px 40px rgba(0,0,0,.45)}
+  .hero-card h2{font-size:20px;margin-bottom:4px;color:var(--branco)}
+  .hero-card p.desc{font-size:13.5px;color:var(--texto-sec);margin-bottom:16px}
+  .field{margin-bottom:12px}
+  .field label{display:block;font-size:13px;font-weight:700;margin-bottom:5px;color:#e4e4e7}
+  .field input,.field select{width:100%;padding:12px 13px;border-radius:10px;border:1px solid #32323a;background:#0e0e11;color:#fff;font-size:15px;font-family:inherit}
+  .field input:focus,.field select:focus{outline:none;border-color:var(--laranja)}
+  .stats{border-top:1px solid var(--card-border);border-bottom:1px solid var(--card-border);background:#111114;padding:22px 0}
+  .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;text-align:center}
+  .stat b{display:block;font-size:22px;color:var(--laranja)}
+  .stat span{font-size:13px;color:#d4d4d8}
+  section{padding:54px 0}
+  .sec-alt{background:#101013;border-top:1px solid var(--card-border);border-bottom:1px solid var(--card-border)}
+  .sec-title{text-align:center;font-size:30px;font-weight:900;margin-bottom:10px;line-height:1.2}
+  .sec-title span{color:var(--laranja)}
+  .sec-lead{text-align:center;color:var(--texto-sec);max-width:680px;margin:0 auto 32px;font-size:16px}
+  .compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .comp-card{border-radius:16px;padding:24px;border:1px solid var(--card-border)}
+  .comp-bad{background:rgba(217,38,38,.06);border-color:rgba(217,38,38,.3)}
+  .comp-good{background:rgba(0,184,64,.07);border-color:rgba(0,184,64,.38)}
+  .comp-card h3{font-size:19px;margin-bottom:14px}
+  .comp-card ul{list-style:none}
+  .comp-card li{margin-bottom:10px;font-size:15px;display:flex;gap:8px}
+  .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .proj{background:var(--card);border:1px solid var(--card-border);border-radius:14px;overflow:hidden}
+  .proj img{width:100%;aspect-ratio:4/3;object-fit:cover;background:#1f1f24}
+  .proj-body{padding:14px}
+  .proj-body h3{font-size:16px;margin-bottom:4px}
+  .proj-body p{font-size:13px;color:var(--texto-sec);margin-bottom:10px}
+  .proj-link{font-size:13px;font-weight:800;color:var(--laranja)}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .step{background:var(--card);border:1px solid var(--card-border);border-radius:14px;padding:22px}
+  .step .n{width:34px;height:34px;border-radius:8px;background:var(--laranja);color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+  .step h3{font-size:17px;margin-bottom:6px}
+  .step p{font-size:14px;color:var(--texto-sec)}
+  .faq-list{max-width:760px;margin:0 auto}
+  details{background:var(--card);border:1px solid var(--card-border);border-radius:12px;padding:16px 18px;margin-bottom:10px}
+  summary{font-weight:700;cursor:pointer;font-size:15.5px}
+  details p{margin-top:8px;font-size:14px;color:var(--texto-sec)}
+  .cta-final{text-align:center;background:linear-gradient(180deg,#151518 0%,#0b0b0c 100%);border-top:2px solid var(--laranja)}
+  .cta-final h2{font-size:30px;margin-bottom:10px}
+  .cta-final p{color:var(--texto-sec);margin-bottom:22px;max-width:600px;margin-left:auto;margin-right:auto}
+  .cta-final .btn-cta{max-width:420px;margin:0 auto}
+  footer{text-align:center;padding:26px 0 92px;font-size:13px;color:var(--texto-sec);border-top:1px solid var(--card-border)}
+  .sticky-mobile{position:fixed;left:0;right:0;bottom:0;background:rgba(11,11,12,.96);border-top:1px solid var(--card-border);padding:10px 14px;z-index:60;display:none}
+  .sticky-mobile .btn-cta{padding:13px 16px;font-size:15.5px}
+  @media (max-width:860px){
+    .hero-grid,.compare-grid,.gallery,.steps{grid-template-columns:1fr}
+    .stats-grid{grid-template-columns:repeat(2,1fr)}
+    h1{font-size:30px}
+    .sec-title{font-size:25px}
+    .sticky-mobile{display:block}
+    .brand img{height:40px;width:40px}
   }
 </style>
 </head>
 <body data-variant="B">
 
-<div class="topbar">
-  Atendimento em Aracaju e região • Veja sua fachada nova antes de mandar fazer
-</div>
+<div class="topbar">Atendimento em Aracaju e região • Veja sua fachada nova antes de mandar fazer</div>
 
 <header>
   <div class="wrap topo">
     <a href="#" class="brand">
-      <!-- Cole aqui o base64 da logo do seu index original ou use logo.png -->
-      <img src="logo.png" alt="Alternativa Comunicação Visual">
+      <img src="LOGOALTERNATIVACV.webp" alt="Alternativa Comunicação Visual" width="46" height="46">
       <div>
         <b>Alternativa</b>
         <span>COMUNICAÇÃO VISUAL</span>
@@ -376,7 +113,6 @@
 </header>
 
 <main>
-  <!-- HERO COM QUALIFICAÇÃO DIRETA -->
   <section class="hero">
     <div class="wrap hero-grid">
       <div>
@@ -394,7 +130,6 @@
         </div>
       </div>
 
-      <!-- Formulário Qualificador (converte muito em anúncio) -->
       <div class="hero-card" id="orcamento">
         <h2>Simule seu orçamento em 20 segundos</h2>
         <p class="desc">Preencha abaixo para abrir o WhatsApp já com seu pedido pronto:</p>
@@ -426,7 +161,6 @@
     </div>
   </section>
 
-  <!-- FAIXA DE CREDIBILIDADE -->
   <div class="stats">
     <div class="wrap stats-grid">
       <div class="stat"><b>Projeto antes</b><span>Você aprova o visual</span></div>
@@ -436,7 +170,6 @@
     </div>
   </div>
 
-  <!-- ANCORAGEM: DOR VS SOLUÇÃO -->
   <section class="sec-alt">
     <div class="wrap">
       <h2 class="sec-title">Por que uma fachada profissional <span>se paga sozinha?</span></h2>
@@ -464,7 +197,6 @@
     </div>
   </section>
 
-  <!-- PROJETOS / ESTILOS -->
   <section>
     <div class="wrap">
       <h2 class="sec-title">Modelos que mais <span>chamam cliente em Aracaju</span></h2>
@@ -498,32 +230,18 @@
     </div>
   </section>
 
-  <!-- COMO FUNCIONA -->
   <section class="sec-alt">
     <div class="wrap">
       <h2 class="sec-title">Simples do início <span>à instalação</span></h2>
       <p class="sec-lead">Você não precisa entender de material. A gente orienta tudo pelo WhatsApp.</p>
       <div class="steps">
-        <div class="step">
-          <div class="n">1</div>
-          <h3>Mande uma foto</h3>
-          <p>Envie a foto da fachada atual e a medida aproximada no nosso WhatsApp.</p>
-        </div>
-        <div class="step">
-          <div class="n">2</div>
-          <h3>Aprove o projeto</h3>
-          <p>Montamos a proposta e você vê como vai ficar antes de iniciar a produção.</p>
-        </div>
-        <div class="step">
-          <div class="n">3</div>
-          <h3>Instalação rápida</h3>
-          <p>Produzimos e instalamos tudo no seu ponto com acabamento profissional.</p>
-        </div>
+        <div class="step"><div class="n">1</div><h3>Mande uma foto</h3><p>Envie a foto da fachada atual e a medida aproximada no nosso WhatsApp.</p></div>
+        <div class="step"><div class="n">2</div><h3>Aprove o projeto</h3><p>Montamos a proposta e você vê como vai ficar antes de iniciar a produção.</p></div>
+        <div class="step"><div class="n">3</div><h3>Instalação rápida</h3><p>Produzimos e instalamos tudo no seu ponto com acabamento profissional.</p></div>
       </div>
     </div>
   </section>
 
-  <!-- FAQ -->
   <section>
     <div class="wrap">
       <h2 class="sec-title">Dúvidas <span>frequentes</span></h2>
@@ -544,7 +262,6 @@
     </div>
   </section>
 
-  <!-- CTA FINAL -->
   <section class="cta-final">
     <div class="wrap">
       <h2>Pronto para transformar a fachada da sua loja?</h2>
@@ -555,9 +272,7 @@
 </main>
 
 <footer>
-  <div class="wrap">
-    <b>Alternativa Comunicação Visual</b> • Aracaju e região • WhatsApp: (79) 99677-6869
-  </div>
+  <div class="wrap"><b>Alternativa Comunicação Visual</b> • Aracaju e região • WhatsApp: (79) 99677-6869</div>
 </footer>
 
 <div class="sticky-mobile">
@@ -568,42 +283,22 @@
 (function() {
   const WHATSAPP = "5579996776869";
   const VARIANT = "B";
-
-  // Helper de rastreamento para o Teste A/B (GA4 / Meta Pixel / Console)
   function trackEvent(eventName, label) {
-    const payload = {
-      variant: VARIANT,
-      label: label || "geral",
-      page: window.location.pathname
-    };
+    const payload = { variant: VARIANT, label: label || "geral", page: window.location.pathname };
     console.log("[AB_TEST]", eventName, payload);
-
-    // Se usar Google Analytics 4 (gtag):
-    if (typeof window.gtag === "function") {
-      window.gtag("event", eventName, payload);
-    }
-    // Se usar Meta Pixel (fbq):
-    if (typeof window.fbq === "function") {
-      window.fbq("trackCustom", eventName, payload);
-    }
+    if (typeof window.gtag === "function") { window.gtag("event", eventName, payload); }
+    if (typeof window.fbq === "function") { window.fbq("trackCustom", eventName, payload); }
   }
-
-  // Dispara visualização da variante B
   trackEvent("ab_view", "page_load");
-
-  // Monta todos os botões de WhatsApp com tracking
   document.querySelectorAll(".js-wa").forEach(function(el) {
     el.addEventListener("click", function(e) {
       e.preventDefault();
       const pos = el.getAttribute("data-pos") || "btn";
       const customMsg = el.getAttribute("data-msg") || "Olá! Vim pela página (B) e quero um orçamento de fachada em Aracaju.";
       trackEvent("ab_whatsapp_click", pos);
-      const url = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(customMsg);
-      window.open(url, "_blank", "noopener");
+      window.open("https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(customMsg), "_blank", "noopener");
     });
   });
-
-  // Envio do formulário qualificador para o WhatsApp
   const form = document.getElementById("abForm");
   if (form) {
     form.addEventListener("submit", function(e) {
@@ -611,18 +306,9 @@
       const nome = document.getElementById("nome").value.trim();
       const servico = document.getElementById("servico").value;
       const medida = document.getElementById("medida").value.trim() || "Vou mandar foto";
-
       trackEvent("ab_form_submit", servico);
-
-      const texto = [
-        "Olá! Vim pela página (B) e quero um orçamento.",
-        "Nome/Loja: " + nome,
-        "Serviço: " + servico,
-        "Medida: " + medida
-      ].join("\n");
-
-      const url = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(texto);
-      window.open(url, "_blank", "noopener");
+      const texto = ["Olá! Vim pela página (B) e quero um orçamento.","Nome/Loja: " + nome,"Serviço: " + servico,"Medida: " + medida].join("\n");
+      window.open("https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(texto), "_blank", "noopener");
     });
   }
 })();
