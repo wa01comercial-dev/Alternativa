@@ -436,6 +436,24 @@
 (function() {
   const WHATSAPP = "5579996776869";
   const VARIANT = "A";
+  const PAGINA = "A — Dor + prévia (comunicacao-visual-2.html)";
+  const ROTULOS = {
+    header: "Botão do topo (Orçamento rápido)",
+    hero_btn: "Botão principal do topo da página",
+    card_0: "Card Fachada em ACM + Relevo",
+    card_1: "Card Letras Caixa 3D Iluminadas",
+    card_2: "Card Totem Comercial",
+    footer_cta: "Botão final da página",
+    sticky_mobile: "Botão fixo do celular"
+  };
+  function origemAnuncio() {
+    const q = new URLSearchParams(window.location.search);
+    const partes = [];
+    ["utm_source","utm_medium","utm_campaign","utm_content","utm_term"].forEach(function(k) {
+      if (q.get(k)) partes.push(k.replace("utm_","") + ": " + q.get(k));
+    });
+    return partes.length ? "\nAnúncio: " + partes.join(" | ") : "";
+  }
   function trackEvent(eventName, label) {
     const payload = { variant: VARIANT, label: label || "geral", page: window.location.pathname };
     console.log("[AB_TEST]", eventName, payload);
@@ -447,9 +465,12 @@
     el.addEventListener("click", function(e) {
       e.preventDefault();
       const pos = el.getAttribute("data-pos") || "btn";
-      const customMsg = el.getAttribute("data-msg") || "Olá! Vim pela página (A) e quero um orçamento de fachada em Aracaju.";
+      const base = el.getAttribute("data-msg") || "Olá! Quero um orçamento de fachada em Aracaju.";
       trackEvent("ab_whatsapp_click", pos);
-      window.open("https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(customMsg), "_blank", "noopener");
+      const texto = "[Página " + VARIANT + "] " + base +
+        "\nOrigem: " + PAGINA +
+        "\nBotão: " + (ROTULOS[pos] || pos) + origemAnuncio();
+      window.open("https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(texto), "_blank", "noopener");
     });
   });
   const form = document.getElementById("abForm");
@@ -460,7 +481,12 @@
       const servico = document.getElementById("servico").value;
       const medida = document.getElementById("medida").value.trim() || "Vou mandar foto";
       trackEvent("ab_form_submit", servico);
-      const texto = ["Olá! Vim pela página (A) e quero um orçamento.","Nome/Loja: " + nome,"Serviço: " + servico,"Medida: " + medida].join("\n");
+      const texto = ["[Página " + VARIANT + "] Olá! Quero um orçamento.",
+        "Nome/Loja: " + nome,
+        "Serviço: " + servico,
+        "Medida: " + medida,
+        "Origem: " + PAGINA,
+        "Botão: Formulário de orçamento" + origemAnuncio()].join("\n");
       window.open("https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(texto), "_blank", "noopener");
     });
   }
