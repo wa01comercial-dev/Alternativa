@@ -294,7 +294,7 @@
     el.addEventListener("click", function(e) {
       e.preventDefault();
       const pos = el.getAttribute("data-pos") || "btn";
-      const customMsg = el.getAttribute("data-msg") || "Olá! Vim pela página (B) e quero um orçamento de fachada em Aracaju.";
+      const customMsg = el.getAttribute("data-msg") ? el.getAttribute("data-msg") + " Não quero perder clientes por causa da fachada." : "Olá! Não quero perder clientes por causa da fachada. Pode me passar o orçamento da minha loja?";
       trackEvent("ab_whatsapp_click", pos);
       window.open("https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(customMsg), "_blank", "noopener");
     });
@@ -307,7 +307,7 @@
       const servico = document.getElementById("servico").value;
       const medida = document.getElementById("medida").value.trim() || "Vou mandar foto";
       trackEvent("ab_form_submit", servico);
-      const texto = ["Olá! Vim pela página (B) e quero um orçamento.","Nome/Loja: " + nome,"Serviço: " + servico,"Medida: " + medida].join("\n");
+      const texto = ["Olá! Não quero perder clientes por causa da fachada. Quero um orçamento.","Nome/Loja: " + nome,"Serviço: " + servico,"Medida: " + medida].join("\n");
       window.open("https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(texto), "_blank", "noopener");
     });
   }
