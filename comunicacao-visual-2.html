@@ -465,11 +465,9 @@
     el.addEventListener("click", function(e) {
       e.preventDefault();
       const pos = el.getAttribute("data-pos") || "btn";
-      const base = el.getAttribute("data-msg") || "Olá! Quero um orçamento de fachada em Aracaju.";
+      const base = el.getAttribute("data-msg") ? el.getAttribute("data-msg") + " Quero ver a prévia dela na minha loja." : "Olá! Vi a fachada que o cliente nota de longe e quero ver a prévia da minha loja. Pode me passar o orçamento?";
       trackEvent("ab_whatsapp_click", pos);
-      const texto = "[Página " + VARIANT + "] " + base +
-        "\nOrigem: " + PAGINA +
-        "\nBotão: " + (ROTULOS[pos] || pos) + origemAnuncio();
+      const texto = base;
       window.open("https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(texto), "_blank", "noopener");
     });
   });
@@ -481,12 +479,10 @@
       const servico = document.getElementById("servico").value;
       const medida = document.getElementById("medida").value.trim() || "Vou mandar foto";
       trackEvent("ab_form_submit", servico);
-      const texto = ["[Página " + VARIANT + "] Olá! Quero um orçamento.",
-        "Nome/Loja: " + nome,
+      const texto = ["Olá! Quero ver a prévia da minha fachada nova.",
+        "Meu nome/loja: " + nome,
         "Serviço: " + servico,
-        "Medida: " + medida,
-        "Origem: " + PAGINA,
-        "Botão: Formulário de orçamento" + origemAnuncio()].join("\n");
+        "Medida aproximada: " + medida].join("\n");
       window.open("https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(texto), "_blank", "noopener");
     });
   }
