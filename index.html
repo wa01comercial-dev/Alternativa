@@ -117,7 +117,7 @@
     <div class="wrap hero-grid">
       <div>
         <span class="badge">📍 ARACAJU E REGIÃO • PROJETO + PRODUÇÃO + INSTALAÇÃO</span>
-        <h1>Pare de perder clientes para uma <span class="destaque">fachada que não chama atenção.</span></h1>
+        <h1>Valorize sua marca, <span class="destaque">fachadas personalizadas para empresas.</span></h1>
         <p class="sub">Nós criamos, produzimos e instalamos sua fachada em ACM, letras caixa 3D ou luminoso — e você <b>aprova o visual antes de fabricar.</b></p>
         <ul class="bullets">
           <li><span class="ok">✔</span> <span><b>Sem risco de ficar feio:</b> você vê como vai ficar na sua loja antes de produzir.</span></li>
@@ -294,7 +294,7 @@
     el.addEventListener("click", function(e) {
       e.preventDefault();
       const pos = el.getAttribute("data-pos") || "btn";
-      const customMsg = el.getAttribute("data-msg") ? el.getAttribute("data-msg") + " Não quero perder clientes por causa da fachada." : "Olá! Não quero perder clientes por causa da fachada. Pode me passar o orçamento da minha loja?";
+      const customMsg = el.getAttribute("data-msg") ? el.getAttribute("data-msg") + " Quero valorizar minha marca." : "Olá! Quero valorizar minha marca com uma fachada personalizada. Pode me passar o orçamento da minha loja?";
       trackEvent("ab_whatsapp_click", pos);
       window.open("https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(customMsg), "_blank", "noopener");
     });
@@ -307,7 +307,7 @@
       const servico = document.getElementById("servico").value;
       const medida = document.getElementById("medida").value.trim() || "Vou mandar foto";
       trackEvent("ab_form_submit", servico);
-      const texto = ["Olá! Não quero perder clientes por causa da fachada. Quero um orçamento.","Nome/Loja: " + nome,"Serviço: " + servico,"Medida: " + medida].join("\n");
+      const texto = ["Olá! Quero valorizar minha marca com uma fachada personalizada. Quero um orçamento.","Nome/Loja: " + nome,"Serviço: " + servico,"Medida: " + medida].join("\n");
       window.open("https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(texto), "_blank", "noopener");
     });
   }
